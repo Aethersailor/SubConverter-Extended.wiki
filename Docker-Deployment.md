@@ -1,6 +1,6 @@
 # 🐳 Docker 部署
 
-Docker 是推荐的长期部署方式。稳定镜像发布到：
+Docker 是推荐的自行部署方式。它既可用于短期验证，也可在持久化、安全和更新措施配置完成后持续运行。稳定镜像发布到：
 
 ```text
 aethersailor/subconverter-extended

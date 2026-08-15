@@ -7,6 +7,9 @@ SubConverter-Extended 是基于 subconverter 深度演进的多目标订阅转�
 
 本 Wiki 面向直接使用公共实例的用户、自行部署者和需要排查转换问题的维护人员。页面默认描述当前稳定版 `master`；开发分支中尚未发布的能力不会写成稳定功能。
 
+> [!NOTE]
+> 公共实例和自行部署都是正常的使用方式，选择依据不是使用时长。公共实例是项目持续维护的公共服务，可以直接用于日常或持续使用；自行部署既可用于测试和短期验证，也可持续运行。两者的主要区别是运维责任、隐私边界和自定义能力。
+
 ## 🎯 长期愿景
 
 项目的长期目标，是让用户只需维护自己的订阅转换模板，或直接选用公共模板，再附加自己的代理信息（订阅链接或节点链接），即可生成适用于不同客户端的配置文件。
@@ -22,7 +25,7 @@ SubConverter-Extended 是基于 subconverter 深度演进的多目标订阅转�
 | :--- | :--- |
 | 使用公共实例生成第一个配置 | [快速开始](Getting-Started) |
 | 判断客户端和目标格式 | [客户端与目标格式](Compatibility) |
-| 使用 Docker 长期运行 | [Docker 部署](Docker-Deployment) |
+| 使用 Docker 自行部署 | [Docker 部署](Docker-Deployment) |
 | 部署到 Linux、Windows 或 OpenWrt | [原生部署](Native-Deployment) |
 | 理解 `/sub` 请求 | [基本转换](Basic-Conversion) |
 | 调整 Provider 名称、间隔、请求头或下载方式 | [特色参数与扩展语法](Feature-Parameters) |
