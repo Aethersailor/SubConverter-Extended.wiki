@@ -31,7 +31,7 @@ SubConverter-Extended 基于 [asdlokj1qpi233/subconverter](https://github.com/as
 
 项目优先完善 Mihomo 用户需要的能力。`clash`、`clashr` 的节点解析、Proxy Provider 和协议参数支持是首要优化方向。
 
-Surge、Quantumult、Quantumult X、Loon、Surfboard、Stash、Sing-box 及传统订阅格式同样会持续维护和优化，并在各自格式能力范围内尽量提供完整、可靠的转换结果。实际支持仍以当前稳定版文档、源代码和可验证行为为准；闭源客户端的最终导入与连通性需要在对应版本中确认。
+Surge、Quantumult、Quantumult X、Loon、Surfboard、Stash、Sing-box 及传统订阅格式同样会持续维护和优化，并在各自格式能力范围内尽量提供完整、可靠的转换结果。实际支持仍以当前正式 Release 的文档、源代码和可验证行为为准；闭源客户端的最终导入与连通性需要在对应版本中确认。
 
 ## 支持边界
 
@@ -52,14 +52,17 @@ Surge、Quantumult、Quantumult X、Loon、Surfboard、Stash、Sing-box 及传�
 - 用户自定义模板、脚本和规则的正确性；
 - 未经验证的设备架构和第三方打包。
 
-## 稳定版和开发版
+## 正式版本
 
-| 通道 | 分支/标签 | 用途 |
+面向用户的版本统一由正式 Release 提供。Docker `latest` 只在正式 Release 完成验证后更新，并指向该 Release 已验证的版本镜像。
+
+| 交付形式 | 版本来源 | 用途 |
 | :--- | :--- | :--- |
-| 稳定版 | `master`、正式版本标签、`latest` | 日常稳定部署 |
-| 开发版 | `dev`、镜像 `dev` | 开发验证，行为可能变化 |
+| Docker `latest` | 最新正式 Release | 默认安装和更新 |
+| Docker `vX.Y.Z` | 对应正式 Release | 固定版本和回滚 |
+| 便携包与 OpenWrt APK | 对应正式 Release | 原生部署与完整性校验 |
 
-Wiki 默认描述稳定版。提问时请同时提供版本和源代码修订，不能只写“最新版”。
+Wiki 只描述当前正式 Release。提问时请同时提供 `/version` 显示的版本和源代码修订，不能只写“最新版”。
 
 ## 获取支持
 
@@ -67,7 +70,7 @@ Wiki 默认描述稳定版。提问时请同时提供版本和源代码修订，
 
 1. 阅读[故障排查](Troubleshooting)和[常见问题](FAQ)。
 2. 使用 `explain=true` 构造脱敏诊断。
-3. 确认问题可以在当前稳定版复现。
+3. 确认问题可以在当前正式 Release 复现。
 4. 删除订阅、节点和凭据。
 5. 提供最小公开复现输入。
 
@@ -75,7 +78,7 @@ Wiki 默认描述稳定版。提问时请同时提供版本和源代码修订，
 
 ## 许可证
 
-SubConverter-Extended 按 [GNU General Public License v3.0](https://github.com/Aethersailor/SubConverter-Extended/blob/master/LICENSE) 发布。
+SubConverter-Extended 按 [GNU General Public License v3.0](https://github.com/Aethersailor/SubConverter-Extended/blob/HEAD/LICENSE) 发布。
 
 Mihomo 解析桥使用的 [MetaCubeX/mihomo](https://github.com/MetaCubeX/mihomo) 依赖同样遵循 GPL-3.0。具体模块版本以仓库 `bridge/go.mod` 为准。
 

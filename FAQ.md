@@ -2,7 +2,7 @@
 
 ## 支持哪些客户端和目标格式？
 
-当前稳定版支持 Clash、ClashR、Surge、Quantumult、Quantumult X、Loon、Surfboard、Stash、Sing-box 及多种传统订阅格式。`clash`、`clashr` 节点链接使用 Mihomo 解析桥，其他目标使用客户端原生远程资源、对应生成器或兼容解析器。完整列表见[客户端与目标格式](Compatibility)。
+当前正式 Release 支持 Clash、ClashR、Surge、Quantumult、Quantumult X、Loon、Surfboard、Stash、Sing-box 及多种传统订阅格式。`clash`、`clashr` 节点链接使用 Mihomo 解析桥，其他目标使用客户端原生远程资源、对应生成器或兼容解析器。完整列表见[客户端与目标格式](Compatibility)。
 
 ## 为什么不同目标使用不同的解析器？
 
@@ -92,7 +92,7 @@ Surge、QuanX、Stash 的间隔语义与 Mihomo 不完全相同，Surfboard 和 
 
 ## Wiki 和 README 描述哪个版本？
 
-默认描述稳定版 `master`。开发分支 `dev` 可能包含尚未发布的目标和参数，不会提前作为稳定功能写入用户手册。
+README 和 Wiki 只描述当前正式 Release 已发布的功能。Docker 用户默认使用与最新正式 Release 对应的 `latest`；报告问题时，请通过 `/version` 提供实际版本和源代码修订。
 
 ## 怎样安全地报告问题？
 

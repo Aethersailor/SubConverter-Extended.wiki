@@ -1,13 +1,13 @@
 # 🐳 Docker 部署
 
-Docker 是推荐的自行部署方式。它既可用于短期验证，也可在持久化、安全和更新措施配置完成后持续运行。稳定镜像发布到：
+Docker 是推荐的自行部署方式。它既可用于短期验证，也可在持久化、安全和更新措施配置完成后持续运行。正式 Release 对应的 `latest` 镜像发布到：
 
 ```text
 aethersailor/subconverter-extended
 ghcr.io/aethersailor/subconverter-extended
 ```
 
-稳定镜像支持 `linux/amd64`、`linux/arm64` 和 `linux/arm/v7`。
+`latest` 镜像支持 `linux/amd64`、`linux/arm64` 和 `linux/arm/v7`。
 
 ## 部署前检查
 
@@ -24,13 +24,14 @@ mkdir -p /opt/SubConverter-Extended/stats
 cd /opt/SubConverter-Extended
 ```
 
-仅在配置不存在时下载示例：
+仅在配置不存在时，从 `latest` 镜像导出与当前 Release 配套的示例：
 
 ```bash
 if [ ! -f base/pref.toml ]; then
-  curl -fL \
-    https://raw.githubusercontent.com/Aethersailor/SubConverter-Extended/master/base/pref.example.toml \
-    -o base/pref.toml
+  docker run --rm \
+    --entrypoint cat \
+    aethersailor/subconverter-extended:latest \
+    /base/pref.example.toml > base/pref.toml
 fi
 ```
 
@@ -93,13 +94,26 @@ docker logs --tail 100 SubConverter-Extended
 
 ## Docker Compose
 
-下载示例：
+创建 `docker-compose.yml`：
 
-```bash
-cd /opt/SubConverter-Extended
-curl -fL \
-  https://raw.githubusercontent.com/Aethersailor/SubConverter-Extended/master/docker-compose.yml \
-  -o docker-compose.yml
+```yaml
+services:
+  subconverter-extended:
+    container_name: SubConverter-Extended
+    image: aethersailor/subconverter-extended:latest
+    ports:
+      - "25500:25500/tcp"
+    restart: unless-stopped
+    environment:
+      TZ: Asia/Shanghai
+    volumes:
+      - "./base/pref.toml:/base/pref.toml:ro"
+      - "./stats:/base/stats"
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
 ```
 
 确认 `base/pref.toml` 已存在后启动：
@@ -110,15 +124,7 @@ docker compose up -d
 docker compose ps
 ```
 
-仓库示例持久化：
-
-```yaml
-volumes:
-  - "./base/pref.toml:/base/pref.toml:ro"
-  - "./stats:/base/stats"
-```
-
-不要把整个宿主机 `base` 目录挂载到容器 `/base`。这样会遮盖镜像内随版本更新的规则、模板和其他运行文件。
+上面的 Compose 配置只挂载用户配置文件和统计目录。不要把整个宿主机 `base` 目录挂载到容器 `/base`。这样会遮盖镜像内随版本更新的规则、模板和其他运行文件。
 
 ## 环境变量覆盖
 

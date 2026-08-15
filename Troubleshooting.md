@@ -163,7 +163,7 @@ managed_config_prefix = "https://sub.example.com"
 
 准备：
 
-- 稳定版号和修订；
+- 正式 Release 版本号和修订；
 - 部署方式；
 - 客户端和版本；
 - `target`；

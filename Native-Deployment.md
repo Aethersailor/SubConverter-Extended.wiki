@@ -1,6 +1,6 @@
 # 💻 Linux、Windows 与 OpenWrt 原生部署
 
-稳定 Release 提供 Linux 便携包、Windows 便携包和 OpenWrt APK。下载前先查看[最新 Release](https://github.com/Aethersailor/SubConverter-Extended/releases/latest)，并把示例中的 `vX.Y.Z` 替换为实际版本。
+正式 Release 提供 Linux 便携包、Windows 便携包和 OpenWrt APK。下载前先查看[最新 Release](https://github.com/Aethersailor/SubConverter-Extended/releases/latest)，并把示例中的 `vX.Y.Z` 替换为实际版本。
 
 ## 校验下载文件
 
