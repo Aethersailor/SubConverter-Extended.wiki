@@ -1,0 +1,86 @@
+# 上游关系、支持与许可证
+
+## 项目来源
+
+SubConverter-Extended 基于 [asdlokj1qpi233/subconverter](https://github.com/asdlokj1qpi233/subconverter) 深度演进。项目继续保留常见 subconverter 请求接口、外部配置和多种传统输出，同时增加多客户端远程资源、Mihomo 解析桥、安全、诊断、统计和多平台交付。
+
+## 与上游的关系
+
+本项目不是简单替换名称的镜像，也不承诺逐提交自动合并上游。上游变更需要结合当前解析器、生成器、安全和兼容性边界评估后选择性吸收。
+
+仍然兼容的上游概念包括：
+
+- `/sub` 基本接口；
+- 多输入合并、筛选、重命名和外部配置；
+- 传统客户端目标和简单订阅；
+- 规则集、模板、别名和可选上传。
+
+本项目扩展包括但不限于：
+
+- Clash/ClashR Mihomo 解析桥和 Provider；
+- Surge、QuanX、Loon、Surfboard、Stash 客户端原生远程资源；
+- Stash、Shadowrocket、v2rayN/v2rayNG 等独立目标能力；
+- `explain=true`、`/inspect`、`X-Request-ID`；
+- Dashboard、统计和认证限制；
+- `lan`、`public`、`strict`；
+- 明确出站代理和 bypass 策略；
+- `ruleprepend`、`ruleappend`、`no-resolve`；
+- 多架构镜像、便携包和 OpenWrt APK。
+
+## 支持边界
+
+项目可以验证：
+
+- 请求路由和参数；
+- 输入解析和目标生成；
+- 配置语法和稳定回归样例；
+- Docker/便携包/APK 的构建与基本冒烟；
+- 公开实例的服务端行为。
+
+项目不能单独保证：
+
+- 第三方订阅长期可访问；
+- 节点真实连通；
+- 所有闭源客户端版本的导入和连接；
+- 用户网络、DNS、运营商、WAF 或 CDN 行为；
+- 用户自定义模板、脚本和规则的正确性；
+- 未经验证的设备架构和第三方打包。
+
+## 稳定版和开发版
+
+| 通道 | 分支/标签 | 用途 |
+| :--- | :--- | :--- |
+| 稳定版 | `master`、正式版本标签、`latest` | 日常稳定部署 |
+| 开发版 | `dev`、镜像 `dev` | 开发验证，行为可能变化 |
+
+Wiki 默认描述稳定版。提问时请同时提供版本和源代码修订，不能只写“最新版”。
+
+## 获取支持
+
+提交 Issue 前：
+
+1. 阅读[故障排查](Troubleshooting)和[常见问题](FAQ)。
+2. 使用 `explain=true` 构造脱敏诊断。
+3. 确认问题可以在当前稳定版复现。
+4. 删除订阅、节点和凭据。
+5. 提供最小公开复现输入。
+
+仓库：<https://github.com/Aethersailor/SubConverter-Extended>
+
+## 许可证
+
+SubConverter-Extended 按 [GNU General Public License v3.0](https://github.com/Aethersailor/SubConverter-Extended/blob/master/LICENSE) 发布。
+
+Mihomo 解析桥使用的 [MetaCubeX/mihomo](https://github.com/MetaCubeX/mihomo) 依赖同样遵循 GPL-3.0。具体模块版本以仓库 `bridge/go.mod` 为准。
+
+使用、修改或分发时，需要遵守仓库许可证及所有第三方依赖许可证。项目名称、文档和公开服务不授予第三方订阅、节点或规则内容的再分发权利。
+
+## 合规说明
+
+本项目保持中立，不提供订阅服务、代理节点或规避监管制度的功能。项目用于计算机技术学习和合法场景中的配置转换。使用者需要遵守所在地法律法规、网络服务条款和数据保护要求。
+
+## 致谢
+
+- [asdlokj1qpi233/subconverter](https://github.com/asdlokj1qpi233/subconverter)
+- [MetaCubeX/mihomo](https://github.com/MetaCubeX/mihomo)
+- [Aethersailor/Custom_OpenClash_Rules](https://github.com/Aethersailor/Custom_OpenClash_Rules)
