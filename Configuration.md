@@ -22,7 +22,7 @@
 3. 配置文件；
 4. 程序兼容默认值。
 
-并非每个配置项都有对应环境变量，也并非每个请求参数都能覆盖部署安全策略。具体页面会写明例外。
+只有部分配置项支持环境变量覆盖；请求参数不能绕过部署安全策略。具体例外见对应功能页面。
 
 ## 主要配置段
 
@@ -84,7 +84,7 @@ port = 25500
 | `SUBCONVERTER_DASHBOARD_CLIENT_IP_HEADER` | Dashboard 可信代理客户端地址头 |
 | `SUBCONVERTER_DASHBOARD_TRUSTED_PROXY_CIDRS` | 对应可信代理 CIDR |
 
-`SUBCONVERTER_GIST_API_BASE` 主要用于受控 Gist API 入口，不是普通用户需要修改的公共部署参数。
+`SUBCONVERTER_GIST_API_BASE` 仅用于受控的 Gist API 入口，常规部署无需修改。
 
 ## 托管配置前缀
 
@@ -123,7 +123,7 @@ port = 25500
 
 ## 热重载
 
-`common.reload_conf_on_request` 会改变配置加载频率。启用前需要确认配置读取开销和并发行为；普通长期部署建议修改配置后显式重启服务，便于确认最终生效值。
+`common.reload_conf_on_request` 会改变配置加载频率。启用前需要确认配置读取开销和并发行为；常规部署建议修改配置后显式重启服务，便于确认最终生效值。
 
 ## 验证配置来源
 

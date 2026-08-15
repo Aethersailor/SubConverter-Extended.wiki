@@ -140,7 +140,7 @@ Provider 前缀 `proxy_direct:` 还明确接受 `1` 和 `0`。不要依赖未记
 | `url` | URL-safe Base64 | 原始规则 URL |
 | `group` | URL-safe Base64 | 某些目标需要的策略组 |
 
-普通用户通常不需要手写此接口。生成配置会自动构造正确 URL。
+生成配置会自动构造 `/getruleset` URL，通常无需手动调用。
 
 ## 错误处理
 

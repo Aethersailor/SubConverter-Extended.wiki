@@ -190,7 +190,7 @@ profile = "public"
 allow_public_upload = false
 ```
 
-`lan`、`public`、`strict` 的区别不是普通格式偏好，而是请求方可控抓取和上传的安全边界。详见[安全与隐私](Security-and-Privacy)。
+`lan`、`public`、`strict` 控制请求方可访问的资源范围和上传权限。详见[安全与隐私](Security-and-Privacy)。
 
 ## 如何验证参数已经生效
 
@@ -200,4 +200,4 @@ allow_public_upload = false
 4. 检查生成的 Provider、规则或目标字段。
 5. 在实际客户端更新配置。
 
-不能只凭 HTTP 200 判断某个特色参数已经生效。
+HTTP 200 表示请求成功；参数是否生效还需结合诊断状态和生成结果确认。

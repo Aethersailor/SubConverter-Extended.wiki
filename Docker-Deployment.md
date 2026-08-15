@@ -1,6 +1,6 @@
 # 🐳 Docker 部署
 
-Docker 是推荐的自行部署方式。它既可用于短期验证，也可在持久化、安全和更新措施配置完成后持续运行。正式 Release 对应的 `latest` 镜像发布到：
+Docker 是推荐的自行部署方式。正式 Release 对应的 `latest` 镜像发布到：
 
 ```text
 aethersailor/subconverter-extended
@@ -35,7 +35,7 @@ if [ ! -f base/pref.toml ]; then
 fi
 ```
 
-不要反复下载并覆盖现有 `pref.toml`。
+已有 `base/pref.toml` 时不要覆盖，以免丢失自定义配置。
 
 ## 2. 修改必要配置
 
@@ -159,7 +159,7 @@ docker rm -f SubConverter-Extended
 
 ## 日志限制
 
-仓库 Compose 示例使用 Docker `json-file` 日志，并设置：
+本页 Compose 示例使用 Docker `json-file` 日志，并设置：
 
 ```yaml
 logging:

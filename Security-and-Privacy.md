@@ -19,7 +19,7 @@ allow_public_upload = false
 > [!WARNING]
 > `lan` 是兼容默认值，不是公网安全默认值。`listen=0.0.0.0` 或容器 `25500:25500` 只说明存在外部访问可能，程序无法判断防火墙、云安全组、NAT 和反向代理的实际状态。
 
-## `allow_public_upload` 的真实语义
+## `allow_public_upload` 与安全档位
 
 | 档位 | `false` | `true` |
 | :--- | :--- | :--- |
@@ -27,7 +27,7 @@ allow_public_upload = false
 | `public` | 禁止 | 允许 |
 | `strict` | 禁止 | 禁止 |
 
-这个名称容易被误解。它只决定 `public` 档位是否允许公开请求触发上传，不能关闭 `lan` 的历史上传行为。需要无条件禁止时使用 `strict`。
+`allow_public_upload` 只决定 `public` 档位是否允许公开请求触发上传；`lan` 保留历史上传行为，`strict` 始终禁止上传。
 
 ## `public` 会限制什么
 
@@ -82,7 +82,7 @@ Mihomo、Surge、Quantumult X、Loon、Surfboard 或 Stash 自行更新远程资
 - 目标格式、解析器路径、静态原因码和计数；
 - 安全的 URL 协议/主机摘要和原始长度。
 
-这不是通用 DLP。受信任脚本主动打印的任意文本、未知格式的秘密或外部基础设施日志不一定能自动脱敏。
+脱敏只覆盖已知字段和格式。受信任脚本主动打印的文本、未知格式的秘密和外部基础设施日志可能仍包含敏感信息。
 
 ## Provider 请求头
 

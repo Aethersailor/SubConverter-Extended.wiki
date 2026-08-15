@@ -54,7 +54,7 @@ Surge、Quantumult、Quantumult X、Loon、Surfboard、Stash、Sing-box 及传�
 
 ## 正式版本
 
-面向用户的版本统一由正式 Release 提供。Docker `latest` 只在正式 Release 完成验证后更新，并指向该 Release 已验证的版本镜像。
+正式 Release 是面向用户的发布版本。Docker `latest` 在正式 Release 完成验证后更新，并指向该 Release 的版本镜像。
 
 | 交付形式 | 版本来源 | 用途 |
 | :--- | :--- | :--- |
@@ -62,7 +62,7 @@ Surge、Quantumult、Quantumult X、Loon、Surfboard、Stash、Sing-box 及传�
 | Docker `vX.Y.Z` | 对应正式 Release | 固定版本和回滚 |
 | 便携包与 OpenWrt APK | 对应正式 Release | 原生部署与完整性校验 |
 
-Wiki 只描述当前正式 Release。提问时请同时提供 `/version` 显示的版本和源代码修订，不能只写“最新版”。
+提交问题时，请提供 `/version` 显示的版本和源代码修订。
 
 ## 获取支持
 

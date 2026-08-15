@@ -163,7 +163,7 @@ logread -e subconverter
 ```
 
 > [!NOTE]
-> 文档和 CI 能验证 APK 结构、安装脚本和架构产物，但不能代替所有 OpenWrt 设备、存储布局和网络拓扑的实机验证。安装前保留配置备份。
+> OpenWrt 设备的架构、可用存储和网络拓扑各不相同。安装前确认 APK 架构与 `apk print-arch` 一致，并备份现有配置。
 
 ## 共同成功检查
 

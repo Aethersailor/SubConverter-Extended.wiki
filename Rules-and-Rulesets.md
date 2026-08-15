@@ -96,7 +96,7 @@ ruleappend
 
 ## `/getruleset`
 
-生成配置可能通过 `/getruleset` 把远程规则转换成目标格式。该接口的 `type`、`url` 和 `group` 由生成器构造，不建议普通用户手写，除非已经理解目标格式和 URL-safe Base64 编码。
+生成配置可能通过 `/getruleset` 把远程规则转换成目标格式。该接口的 `type`、`url` 和 `group` 由生成器构造，通常无需手动调用。
 
 ## OpenClash 后续覆写
 

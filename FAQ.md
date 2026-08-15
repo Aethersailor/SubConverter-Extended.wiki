@@ -90,10 +90,6 @@ Surge、QuanX、Stash 的间隔语义与 Mihomo 不完全相同，Surfboard 和 
 
 不建议。这样会遮盖镜像内随版本更新的模板、规则和运行文件。只挂载用户配置文件和统计目录。
 
-## Wiki 和 README 描述哪个版本？
-
-README 和 Wiki 只描述当前正式 Release 已发布的功能。Docker 用户默认使用与最新正式 Release 对应的 `latest`；报告问题时，请通过 `/version` 提供实际版本和源代码修订。
-
 ## 怎样安全地报告问题？
 
 提供版本、修订、部署方式、客户端、`target`、状态码、`X-Request-ID` 和脱敏 `explain` 报告。不要提供真实订阅 URL、节点、token、Cookie 或完整查询日志。
