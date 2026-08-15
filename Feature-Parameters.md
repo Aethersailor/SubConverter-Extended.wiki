@@ -1,4 +1,4 @@
-# 特色参数与扩展语法
+# ✨ 特色参数与扩展语法
 
 本页集中说明 SubConverter-Extended 相对传统 subconverter 增加或显著扩展的用户功能。所有示例均使用占位地址。
 

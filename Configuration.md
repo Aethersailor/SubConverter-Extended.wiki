@@ -1,4 +1,4 @@
-# 配置文件参考
+# ⚙️ 配置文件参考
 
 主配置支持 TOML、YAML 和 INI。新部署推荐从 `base/pref.example.toml` 创建 `base/pref.toml`。
 

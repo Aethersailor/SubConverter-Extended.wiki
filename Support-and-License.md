@@ -1,4 +1,4 @@
-# 上游关系、支持与许可证
+# 🤝 上游关系、支持与许可证
 
 ## 项目来源
 
@@ -26,6 +26,12 @@ SubConverter-Extended 基于 [asdlokj1qpi233/subconverter](https://github.com/as
 - 明确出站代理和 bypass 策略；
 - `ruleprepend`、`ruleappend`、`no-resolve`；
 - 多架构镜像、便携包和 OpenWrt APK。
+
+## 🎯 维护重点
+
+项目优先完善 Mihomo 用户需要的能力。`clash`、`clashr` 的节点解析、Proxy Provider 和协议参数支持是首要优化方向。
+
+Surge、Quantumult、Quantumult X、Loon、Surfboard、Stash、Sing-box 及传统订阅格式同样会持续维护和优化，并在各自格式能力范围内尽量提供完整、可靠的转换结果。实际支持仍以当前稳定版文档、源代码和可验证行为为准；闭源客户端的最终导入与连通性需要在对应版本中确认。
 
 ## 支持边界
 

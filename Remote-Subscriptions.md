@@ -1,4 +1,4 @@
-# 远程订阅与客户端拉取
+# 🔗 远程订阅与客户端拉取
 
 本页解释远程 HTTP 订阅由谁下载。这个区别会影响访问成功率、筛选能力、隐私边界和出站代理设置。
 
@@ -65,7 +65,7 @@ target=clash&list=true
 - `provider:` 自定义资源标签；
 - `tag:` 关联来源标签；
 - `interval:` 指定更新间隔；
-- 直接节点链接继续由 Legacy 解析器处理。
+- 直接节点链接继续由兼容解析器处理。
 
 `proxy_direct:` 不适用于 Quantumult X。
 
@@ -102,7 +102,7 @@ Stash 使用独立模板和独立 Provider 生成器，不复用 Mihomo Provider
 
 ## 服务端解析目标
 
-其他目标会由后端下载订阅并使用 Legacy 解析器转换。此时：
+其他目标会由后端下载订阅并使用兼容解析器转换。此时：
 
 - `proxy_subscription` 决定后端下载策略；
 - `include`、`exclude`、`rename` 等可以作用于已解析节点；

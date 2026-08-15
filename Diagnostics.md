@@ -1,4 +1,4 @@
-# 请求诊断
+# 🩺 请求诊断
 
 SubConverter-Extended 提供 `X-Request-ID`、`explain=true`、`/inspect` 和结构化日志事件，用于定位请求路径，同时减少敏感信息泄露。
 
@@ -31,7 +31,7 @@ https://api.asailor.org/sub?target=clash&url=...&explain=true
 响应改为 JSON 诊断，不再返回目标配置。可用于检查：
 
 - `target=auto` 最终选择；
-- Mihomo、Legacy 或客户端原生远程资源路径；
+- Mihomo、兼容解析器（诊断字段可能显示 `Legacy`）或客户端原生远程资源路径；
 - 请求参数是否识别、应用、覆盖或忽略；
 - Provider、远程资源和直接节点数量；
 - 外部配置、规则集和基础模板状态；

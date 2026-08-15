@@ -1,10 +1,13 @@
-# SubConverter-Extended 用户手册
+# 📘 SubConverter-Extended 用户手册
 
 SubConverter-Extended 是基于 subconverter 深度演进的多目标订阅转换后端。项目为 Mihomo 提供专用解析桥和 Proxy Provider，并支持 Surge、Quantumult X、Loon、Surfboard、Stash、Sing-box 以及多种传统订阅输出。
 
+> [!IMPORTANT]
+> Mihomo 相关需求是项目的首要优化方向，相关解析、Provider 和协议参数支持会优先完善。对其他客户端的支持也会持续优化，并在各自格式能力范围内尽量提供完整、可靠的转换结果。
+
 本 Wiki 面向直接使用公共实例的用户、自行部署者和需要排查转换问题的维护人员。页面默认描述当前稳定版 `master`；开发分支中尚未发布的能力不会写成稳定功能。
 
-## 长期愿景
+## 🎯 长期愿景
 
 项目的长期目标，是让用户只需维护自己的订阅转换模板，或直接选用公共模板，再附加自己的代理信息（订阅链接或节点链接），即可生成适用于不同客户端的配置文件。
 
@@ -13,7 +16,7 @@ SubConverter-Extended 是基于 subconverter 深度演进的多目标订阅转�
 > [!TIP]
 > 第一次使用时，从[快速开始](Getting-Started)进入。准备自行部署时，优先阅读 [Docker 部署](Docker-Deployment)。不确定客户端应选择哪个 `target` 时，查看[客户端与目标格式](Compatibility)。
 
-## 按任务开始
+## 🧭 按任务开始
 
 | 需要完成的任务 | 从这里开始 |
 | :--- | :--- |
@@ -29,13 +32,13 @@ SubConverter-Extended 是基于 subconverter 深度演进的多目标订阅转�
 | 处理转换失败或节点不可用 | [故障排查](Troubleshooting) |
 | 查找全部请求参数 | [API 参考](API-Reference) |
 
-## 项目怎样处理输入
+## 🔀 项目怎样处理输入
 
 ```mermaid
 flowchart TD
     A["订阅链接或节点链接"] --> B{"目标格式"}
     B -->|"Clash / ClashR"| C["Mihomo Proxy Provider 或 Mihomo 节点解析"]
-    B -->|"Surge / QuanX / Loon / Surfboard / Stash"| D["客户端原生远程资源或 Legacy 节点解析"]
+    B -->|"Surge / QuanX / Loon / Surfboard / Stash"| D["客户端原生远程资源或兼容解析器"]
     B -->|"其他目标"| E["后端下载、解析并生成目标格式"]
     C --> F["客户端加载配置"]
     D --> F
@@ -44,13 +47,13 @@ flowchart TD
 
 远程订阅是否由后端下载，不能只看输入是不是 HTTP URL。它还取决于目标格式、`list` 等请求参数和输入是否能够作为客户端原生远程资源表达。详细规则见[远程订阅与客户端拉取](Remote-Subscriptions)。
 
-## 三个重要边界
+## ⚠️ 三个重要边界
 
 1. **不同目标采用不同的转换路径。** `clash`、`clashr` 节点链接进入 Mihomo 解析桥；其他目标使用客户端原生远程资源、对应生成器或兼容解析器。
 2. **公共实例不等于私密存储空间。** Provider 模式可以避免后端下载订阅正文，但请求仍可能携带订阅 URL。敏感订阅建议自行部署。
 3. **生成成功不等于客户端一定能够连接。** DNS、客户端版本、订阅可访问性、节点有效性和网络环境都可能影响最终结果。
 
-## 服务检查
+## ✅ 服务检查
 
 公共稳定实例：
 
@@ -68,7 +71,7 @@ http://localhost:25500/healthz
 
 `/healthz` 只表示 HTTP 进程能够响应。判断转换功能时，还需要执行真实 `/sub` 请求并检查输出。
 
-## 文档约定
+## 📝 文档约定
 
 - `https://example.com/sub`、域名、令牌和节点均为占位符。
 - 查询参数示例需要按实际使用入口完成 URL 编码。

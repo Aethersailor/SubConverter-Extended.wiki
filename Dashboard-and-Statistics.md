@@ -1,4 +1,4 @@
-# Dashboard 与统计
+# 📊 Dashboard 与统计
 
 运行统计默认关闭。启用后注册：
 

@@ -1,4 +1,4 @@
-# 客户端与目标格式
+# 🧭 客户端与目标格式
 
 本页说明稳定版可接受的 `target`、远程订阅处理方式和节点解析路径。
 
@@ -10,26 +10,29 @@
 | :--- | :--- | :--- | :--- |
 | `clash` | Clash/Mihomo YAML | Mihomo `proxy-providers`；`list=true` 时由后端解析 | Mihomo 解析桥 |
 | `clashr` | ClashR YAML | ClashR `proxy-providers`；`list=true` 时由后端解析 | Mihomo 解析桥 |
-| `surge` | Surge 配置 | `policy-path`，由客户端更新 | Legacy |
-| `quan` | Quantumult 配置 | 后端解析 | Legacy |
-| `quanx` | Quantumult X 配置 | `server_remote`，由客户端更新 | Legacy |
-| `loon` | Loon 配置 | Remote Proxy，由客户端更新 | Legacy |
-| `surfboard` | Surfboard 配置 | `policy-path`，由客户端更新 | Legacy |
-| `stash` | 独立 Stash YAML | Stash `proxy-providers`，由客户端更新 | Legacy，并按 Stash 字段投影 |
-| `mellow` | Mellow 配置 | 后端解析 | Legacy |
-| `singbox` | Sing-box JSON | 后端解析 | Legacy |
-| `ss` | Shadowsocks SIP002 | 后端解析 | Legacy |
-| `ssd` | SSD | 后端解析 | Legacy |
-| `ssr` | ShadowsocksR | 后端解析 | Legacy |
-| `sssub` | SS Android 订阅 | 后端解析 | Legacy |
-| `v2ray` | 历史 VMess 订阅 | 后端解析 | Legacy |
-| `v2rayn` | v2rayN 内部订阅 | 后端解析并按目标能力过滤 | Legacy |
-| `v2rayng` | v2rayNG 可读取的内部订阅 | 后端解析并按目标能力过滤 | Legacy |
-| `shadowrocket` | 分享链接订阅 | 后端解析并按目标能力过滤 | Legacy |
-| `trojan` | Trojan 单类型订阅 | 后端解析 | Legacy |
-| `vless` | VLESS 单类型订阅 | 后端解析 | Legacy |
-| `hysteria2` | Hysteria 2 单类型订阅 | 后端解析 | Legacy |
-| `mixed` | 多种分享链接混合订阅 | 后端解析 | Legacy |
+| `surge` | Surge 配置 | `policy-path`，由客户端更新 | 兼容解析器 |
+| `quan` | Quantumult 配置 | 后端解析 | 兼容解析器 |
+| `quanx` | Quantumult X 配置 | `server_remote`，由客户端更新 | 兼容解析器 |
+| `loon` | Loon 配置 | Remote Proxy，由客户端更新 | 兼容解析器 |
+| `surfboard` | Surfboard 配置 | `policy-path`，由客户端更新 | 兼容解析器 |
+| `stash` | 独立 Stash YAML | Stash `proxy-providers`，由客户端更新 | 兼容解析器，并按 Stash 字段投影 |
+| `mellow` | Mellow 配置 | 后端解析 | 兼容解析器 |
+| `singbox` | Sing-box JSON | 后端解析 | 兼容解析器 |
+| `ss` | Shadowsocks SIP002 | 后端解析 | 兼容解析器 |
+| `ssd` | SSD | 后端解析 | 兼容解析器 |
+| `ssr` | ShadowsocksR | 后端解析 | 兼容解析器 |
+| `sssub` | SS Android 订阅 | 后端解析 | 兼容解析器 |
+| `v2ray` | 历史 VMess 订阅 | 后端解析 | 兼容解析器 |
+| `v2rayn` | v2rayN 内部订阅 | 后端解析并按目标能力过滤 | 兼容解析器 |
+| `v2rayng` | v2rayNG 可读取的内部订阅 | 后端解析并按目标能力过滤 | 兼容解析器 |
+| `shadowrocket` | 分享链接订阅 | 后端解析并按目标能力过滤 | 兼容解析器 |
+| `trojan` | Trojan 单类型订阅 | 后端解析 | 兼容解析器 |
+| `vless` | VLESS 单类型订阅 | 后端解析 | 兼容解析器 |
+| `hysteria2` | Hysteria 2 单类型订阅 | 后端解析 | 兼容解析器 |
+| `mixed` | 多种分享链接混合订阅 | 后端解析 | 兼容解析器 |
+
+> [!NOTE]
+> “兼容解析器”是项目为非 Mihomo 目标保留并持续维护的解析路径。不同目标会根据客户端格式和实际需求继续完善。
 
 ## `target=auto`
 

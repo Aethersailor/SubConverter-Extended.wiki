@@ -1,4 +1,4 @@
-# 规则与规则集
+# 📜 规则与规则集
 
 SubConverter-Extended 可以使用传统 ruleset 定义、Clash/Mihomo 原生 Rule Provider，以及外部完整 Clash 规则。
 
