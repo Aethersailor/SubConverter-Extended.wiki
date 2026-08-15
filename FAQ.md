@@ -1,8 +1,8 @@
 # 常见问题
 
-## 这是 Mihomo 专用后端吗？
+## 支持哪些客户端和目标格式？
 
-不是。Mihomo 是重点增强路径：`clash`、`clashr` 节点链接使用 Mihomo 解析桥，远程订阅默认生成 Proxy Provider。Surge、Quantumult X、Loon、Surfboard、Stash 和其他目标使用各自的远程资源或 Legacy 转换路径。
+当前稳定版支持 Clash、ClashR、Surge、Quantumult、Quantumult X、Loon、Surfboard、Stash、Sing-box 及多种传统订阅格式。`clash`、`clashr` 节点链接使用 Mihomo 解析桥，其他目标使用客户端原生远程资源、对应生成器或兼容解析器。完整列表见[客户端与目标格式](Compatibility)。
 
 ## 为什么还保留 Legacy 解析器？
 
