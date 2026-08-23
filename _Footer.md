@@ -1,1 +1,1 @@
-[🏠 手册首页](Home) · [🚀 快速开始](Getting-Started) · [🔌 API 参考](API-Reference) · [🧯 故障排查](Troubleshooting) · [💻 GitHub 仓库](https://github.com/Aethersailor/SubConverter-Extended)
+[🏠 手册首页](Home) · [🚀 快速开始](Getting-Started) · [🔌 API 参考](API-Reference) · [🧯 故障排查](Troubleshooting) · [💬 获取支持](Support-and-License#获取支持) · [💻 GitHub 仓库](https://github.com/Aethersailor/SubConverter-Extended)

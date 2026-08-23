@@ -28,6 +28,33 @@ INI 使用 `[rulesets]` 段和重复的 `ruleset=` 项。YAML 使用相应序列
 
 直接 Provider URL、由 `/getruleset` 转换的 URL 和内联展开具有不同输出。不要仅根据 `.txt` 后缀猜测最终内容格式。
 
+### v1.7.1 Provider 路径
+
+对非 Script 的 Clash/Mihomo Rule Provider，`v1.7.1` 生成的本地路径使用以下结构：
+
+```text
+./providers/<provider-name>-<behavior>-<source-fingerprint>.<extension>
+```
+
+- `<provider-name>` 会只保留安全的文件名字符，并限制长度；无可用字符时使用 `provider`。
+- `<behavior>` 为 `domain`、`ipcidr` 或 `classical`。
+- `<source-fingerprint>` 是对原始规则来源 URL（移除 `clash-domain:` 等类型前缀后）计算的 16 位小写 FNV-1a 64 位指纹。策略组、Provider 显示名、`behavior`、输出格式和生成的 `/getruleset` URL 不参与指纹计算。
+- 如果路径与基础模板或本次已生成的 Provider 冲突，程序会在 Provider 名称后追加 `-2`、`-3` 等序号，不会覆盖已有路径。
+
+该路径用规则来源识别文件，避免不同 URL 只因文件名相同而复用同一路径。路径是生成结果的一部分；如果外部工具依赖旧路径，升级后需重新读取生成配置。
+
+### Provider `format` 和扩展名
+
+| 规则来源 | 生成的 `format` | 本地路径扩展名 |
+| :--- | :--- | :--- |
+| 直接 `.mrs` URL | `mrs` | `.mrs` |
+| 直接 `.txt` URL | `text` | `.txt` |
+| 直接 `.yaml` 或 `.yml` URL | `yaml` | `.yaml` |
+| 由后端 `/getruleset` 生成的 Provider | `yaml` | `.yaml` |
+| 其他直接 URL | 省略，不猜测 | `.yaml` |
+
+扩展名判断不受 URL 查询串或片段影响，且不区分大小写。未知扩展名不会被推断为 `yaml`、`text` 或 `mrs`；如果来源不符合客户端对 Provider 的实际格式要求，应改用带明确扩展名的资源或由 `/getruleset` 转换。
+
 ## `no-resolve`
 
 INI 在更新间隔后追加：

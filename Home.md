@@ -7,6 +7,9 @@ SubConverter-Extended 是基于 subconverter 深度演进的多目标订阅转�
 
 本 Wiki 面向直接使用公共实例的用户、自行部署者和需要排查转换问题的维护人员，内容适用于当前正式 Release。Docker 默认使用与最新正式 Release 对应的 `latest`。
 
+> [!NOTE]
+> 本轮文档已按正式 Release `v1.7.1`、源代码修订 `9c977e4e69b932d458ca82b105fe1e2babf50208` 核对（核对日期：2026-08-24）。安装时仍应从[最新 Release](https://github.com/Aethersailor/SubConverter-Extended/releases/latest) 获取当前版本，并使用 `/version` 确认实际运行修订。
+
 ## 🎯 长期愿景
 
 项目的长期目标，是让用户只需维护自己的订阅转换模板，或直接选用公共模板，再附加自己的代理信息（订阅链接或节点链接），即可生成适用于不同客户端的配置文件。
@@ -31,6 +34,18 @@ SubConverter-Extended 是基于 subconverter 深度演进的多目标订阅转�
 | 查看诊断报告或运行统计 | [请求诊断](Diagnostics) · [Dashboard 与统计](Dashboard-and-Statistics) |
 | 处理转换失败或节点不可用 | [故障排查](Troubleshooting) |
 | 查找全部请求参数 | [API 参考](API-Reference) |
+| 报告问题、建议功能或私密报告漏洞 | [获取支持](Support-and-License#获取支持) |
+
+## 🔗 与相关项目的关系
+
+| 项目 | 主要用途 | 关系边界 |
+| :--- | :--- | :--- |
+| [Custom_OpenClash_Rules](https://github.com/Aethersailor/Custom_OpenClash_Rules) | 提供 OpenClash 模板、规则和使用教程 | 可作为转换模板和规则来源，也可直接供 OpenClash 使用。 |
+| **SubConverter-Extended** | 生成目标客户端配置 | 不收集 Mihomo `MATCH` 域名，也不供应订阅或节点。 |
+| [Rule-Bot Client](https://github.com/Aethersailor/Rule-Bot-Client) | 从 Mihomo `MATCH` 连接中收集域名，默认保存在本地，可选发送 | 用于持续发现可能需要补充的规则，不是转换依赖。 |
+| [Rule-Bot](https://github.com/Aethersailor/Rule-Bot) | 检查域名并按策略提交到目标规则仓库 | 项目公共实例写入 Custom_OpenClash_Rules；自建服务可维护其他仓库。 |
+
+模板转换流程通常是「Custom_OpenClash_Rules → 可选的 SubConverter-Extended 转换 → Mihomo/OpenClash」。规则反馈是另一条可选流程：「Mihomo `MATCH` → Rule-Bot Client → Rule-Bot → 目标规则仓库」。两条流程相互独立，无需成套部署。
 
 ## 🔀 项目怎样处理输入
 

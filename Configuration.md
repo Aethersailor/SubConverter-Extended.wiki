@@ -78,6 +78,9 @@ port = 25500
 | `SUBCONVERTER_ALLOW_PUBLIC_UPLOAD` | 覆盖公开上传开关候选值 |
 | `SUBCONVERTER_MAX_CONCURRENT_THREADS` | 覆盖基础并发线程数 |
 | `SUBCONVERTER_MAX_SERVER_THREADS` | 覆盖 HTTP 最大线程数 |
+| `SUBCONVERTER_RESOURCE_CONTROL` | 覆盖 `advanced.resource_control` |
+| `SUBCONVERTER_FORCE_MAX_CURVE_FINGERPRINT` | 覆盖 `advanced.force_max_curve_fingerprint` 可选硬件 pin |
+| `SUBCONVERTER_REQUEST_DEADLINE_MS` | 覆盖整个 HTTP 请求的截止时间 |
 | `SUBCONVERTER_DISABLE_COALESCING` | 禁用请求合并 |
 | `SUBCONVERTER_COALESCE_RETRY_ON_5XX` | 控制合并请求首次 5xx 后的内部重试 |
 | `SUBCONVERTER_RESPONSE_CACHE_TTL` | 覆盖 `/sub` 响应微缓存 TTL |
@@ -105,19 +108,48 @@ port = 25500
 
 `0.0.0.0` 表示监听全部 IPv4 接口，不表示已经公网可达，也不表示安全。只允许本机访问时使用回环地址或在容器层只发布到回环地址。
 
-## 资源限制和缓存
+## 资源控制模式
 
-`[advanced]` 包含：
+`advanced.resource_control` 支持三个值：
 
-- 并发和 HTTP 线程上限；
-- 规则集来源、规则数量和下载大小限制；
-- 订阅、配置和规则集缓存；
-- 异步规则抓取；
-- 请求合并和 5xx 内部重试；
-- TLS 校验迁移开关；
-- 响应微缓存。
+| 值 | 用户可见行为 |
+| :--- | :--- |
+| `compat` | 默认值。使用同步、有界的兼容路径，并保留显式配置的基础线程和等待队列限制。 |
+| `adaptive` | 使用协作式异步转换路径，并根据可观测的 CPU、内存压力和文件描述符状态管理并发。 |
+| `force_max` | 只有在硬件与 cgroup 资源可完整探测，且可选硬件 pin 匹配时，才应用硬件感知的启动预算；否则实际模式回落为 `compat`。 |
 
-不要为了追求“更快”直接把限制设置为无限或盲目提高线程数。资源较小的主机应先观察内存、线程、文件描述符和请求延迟，再做有界调整。
+未知值会导致启动失败，不会静默改用其他模式。`force_max_curve_fingerprint` 是已弃用的可选硬件 pin；留空表示不固定硬件。它不代表已验证的容量曲线，也不应作为性能保证。
+
+正式 Release 配置示例中的相关值：
+
+| 配置项 | 示例值 | 说明 |
+| :--- | ---: | :--- |
+| `resource_control` | `compat` | 资源控制模式 |
+| `max_pending_connections` | `10240` | 普通模式的 HTTP 等待队列上限；`force_max` 应用预算时由程序重新计算 |
+| `max_concurrent_threads` | `16` | HTTP 基础工作线程数 |
+| `max_server_threads` | `128` | HTTP 动态工作线程总上限；小于基础线程数时会自动提高 |
+
+资源容量相关配置在运行期间冻结，修改后需要重启进程。不要为了追求“更快”直接把限制设为无限或盲目提高线程数。调整前先观察内存、CPU 压力、文件描述符、队列和请求延迟。
+
+## 请求截止时间
+
+`advanced.request_deadline_ms` 限制整个 HTTP 请求的绝对处理时间，单位为毫秒。正式 Release 配置示例为 `15000`；`SUBCONVERTER_REQUEST_DEADLINE_MS` 可覆盖该值。程序会把有效值收敛到 `100`～`300000` 毫秒。
+
+该值不是单次远程下载超时，也不是客户端等待时间；它是服务端对当前 HTTP 请求的总截止时间。降低前需考虑订阅与规则来源的正常延迟；提高前需考虑并发请求对线程、连接和内存的占用。
+
+## 下载缓存与响应微缓存
+
+| 配置项 | 示例值 | 影响 |
+| :--- | ---: | :--- |
+| `enable_cache` | `true` | 控制订阅、外部配置和规则集下载缓存；设为 `false` 时，下列三个 TTL 都按 `0` 处理 |
+| `cache_subscription` | `60` | 订阅下载缓存 TTL，单位秒 |
+| `cache_config` | `300` | 外部配置及通用配置资源缓存 TTL，单位秒 |
+| `cache_ruleset` | `21600` | 规则集下载缓存 TTL，单位秒 |
+| `response_cache_ttl` | `0` | 符合请求合并条件、未启用 Age 加密的 `200 /sub` 响应微缓存；`0` 关闭，正值最大收敛为 `5` 秒 |
+
+`response_cache_ttl` 与三类下载缓存相互独立；`enable_cache=false` 不会自动关闭响应微缓存。`SUBCONVERTER_RESPONSE_CACHE_TTL` 可覆盖响应微缓存 TTL。
+
+`advanced.max_allowed_rulesets` 在 TOML、YAML 和 INI 正式示例中统一为 `64`。`0` 表示不限制，但公网服务不应在没有对应内存、下载大小和请求截止策略时使用无限制。
 
 `advanced.allow_insecure_tls=false` 应保持默认。它不是网络失败的通用重试开关。
 

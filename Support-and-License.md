@@ -66,13 +66,24 @@ Surge、Quantumult、Quantumult X、Loon、Surfboard、Stash、Sing-box 及传�
 
 ## 获取支持
 
-提交 Issue 前：
+先按问题类型选择入口：
+
+| 问题类型 | 入口 |
+| :--- | :--- |
+| 转换、配置、部署或兼容性缺陷 | [Bug 反馈](https://github.com/Aethersailor/SubConverter-Extended/issues/new?template=bug_report.yml) |
+| 功能建议或用户文档改进 | [功能建议](https://github.com/Aethersailor/SubConverter-Extended/issues/new?template=feature_request.yml) |
+| 未修复的安全漏洞 | [GitHub 私密漏洞报告](https://github.com/Aethersailor/SubConverter-Extended/security/advisories/new) |
+
+第三方公共实例的运行、WAF、频率限制或版本滞后问题，应先联系对应服务提供者。官方公共实例或项目本身的可复现行为，可使用上述 Bug 表单。在公共实例复现不是提交 Issue 的必要条件；不要为了复现而向公共服务发送敏感订阅。
+
+提交公开 Issue 前：
 
 1. 阅读[故障排查](Troubleshooting)和[常见问题](FAQ)。
 2. 使用 `explain=true` 构造脱敏诊断。
 3. 确认问题可以在当前正式 Release 复现。
-4. 删除订阅、节点和凭据。
-5. 提供最小公开复现输入。
+4. 记录 `/version` 中的版本和源代码修订，以及部署方式、客户端、`target`、HTTP 状态码和 `X-Request-ID`。
+5. 删除订阅 URL、节点凭据、Token、Cookie、密码和私有主机名。
+6. 提供最小公开复现输入，并在粘贴 `explain` 或日志前再次人工检查。
 
 仓库：<https://github.com/Aethersailor/SubConverter-Extended>
 
