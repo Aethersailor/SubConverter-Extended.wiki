@@ -8,7 +8,7 @@ SubConverter-Extended 是基于 subconverter 深度演进的多目标订阅转�
 本 Wiki 面向直接使用公共实例的用户、自行部署者和需要排查转换问题的维护人员，内容适用于当前正式 Release。Docker 默认使用与最新正式 Release 对应的 `latest`。
 
 > [!NOTE]
-> 本轮文档已按正式 Release `v1.7.1`、源代码修订 `9c977e4e69b932d458ca82b105fe1e2babf50208` 核对（核对日期：2026-08-24）。安装时仍应从[最新 Release](https://github.com/Aethersailor/SubConverter-Extended/releases/latest) 获取当前版本，并使用 `/version` 确认实际运行修订。
+> 本轮文档已按正式 Release `v1.8.6`、源代码修订 `7065ec839fe246f9e9fb670f272a8f4c9250c6df` 核对（核对日期：2026-08-24）。安装时仍应从[最新 Release](https://github.com/Aethersailor/SubConverter-Extended/releases/latest) 获取当前版本，并使用 `/version` 确认实际运行修订。
 
 ## 🎯 长期愿景
 

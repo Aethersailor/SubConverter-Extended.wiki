@@ -136,10 +136,10 @@ APK 适用于使用 `apk` 包管理器的 OpenWrt 25.12+。Release 中的包未�
 确认架构：
 
 ```sh
-apk print-arch
+sed -n '1p' /etc/apk/arch
 ```
 
-下载与输出完全匹配的文件，然后安装：
+下载与输出完全匹配的文件，然后安装。不要使用 `apk print-arch` 选择 ARM APK；该命令可能只返回 `aarch64` 或 `armv7`，不是软件包所需的完整 OpenWrt 架构名称。
 
 ```sh
 apk add --allow-untrusted /tmp/SubConverter-Extended-vX.Y.Z-openwrt-ARCH.apk
@@ -169,7 +169,7 @@ logread -e subconverter
 APK 已集成 LuCI。安装后可在「服务 → SubConverter-Extended」管理主程序，并在「Software update」页面检查、安装、回滚和配置自动升级。详细步骤见[自动升级](Automatic-Updates#openwrt使用-luci)。
 
 > [!NOTE]
-> OpenWrt 设备的架构、可用存储和网络拓扑各不相同。安装前确认 APK 架构与 `apk print-arch` 一致，并备份现有配置。
+> OpenWrt 设备的架构、可用存储和网络拓扑各不相同。安装前确认 APK 架构与 `/etc/apk/arch` 第一行一致，并备份现有配置。
 
 ## 共同成功检查
 

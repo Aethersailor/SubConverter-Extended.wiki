@@ -68,7 +68,7 @@ image: aethersailor/subconverter-extended:vX.Y.Z
 
 ## OpenWrt APK
 
-LuCI 内置更新页可以检查、安装和回滚完整 APK；详细步骤见[自动升级](Automatic-Updates#openwrt使用-luci)。手动升级前备份 `/etc/subconverter/`。安装与 `apk print-arch` 完全匹配的新包后，重启服务并检查：
+LuCI 内置更新页可以检查、安装和回滚完整 APK；详细步骤见[自动升级](Automatic-Updates#openwrt使用-luci)。手动升级前备份 `/etc/subconverter/`。安装与 `/etc/apk/arch` 第一行完全匹配的新包后，重启服务并检查：
 
 ```sh
 /etc/init.d/subconverter-extended restart

@@ -82,6 +82,11 @@ docker logs --tail 100 SubConverter-Extended
 
 OpenWrt 的核心程序、LuCI 和更新器位于同一个 `subconverter-extended` APK 中。升级时会整体替换该软件包，不需要另装 `luci-app-subconverter-extended`。
 
+> [!IMPORTANT]
+> 手动下载 APK 时，使用 `sed -n '1p' /etc/apk/arch` 查看完整架构名称。不要使用 `apk print-arch` 选择 ARM APK；该命令可能只返回 `aarch64` 或 `armv7`。
+
+OpenWrt ARM 设备如果已经安装 `v1.8.3`，需要手动安装一次 `v1.8.6` 或更高版本。`v1.8.3` 的 ARM 更新器无法取得完整的 OpenWrt 软件包架构名称。升级到 `v1.8.6` 后，后续版本可以继续使用 LuCI 自动升级。
+
 1. 打开「服务 → SubConverter-Extended → Software update」。
 2. 保持「Enable the update system」和「Check automatically」启用。
 3. 选择检查间隔。默认值为每天一次。
