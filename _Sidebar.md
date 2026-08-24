@@ -13,6 +13,7 @@
 
 - [Docker 部署](Docker-Deployment)
 - [Linux、Windows 与 OpenWrt](Native-Deployment)
+- [自动升级](Automatic-Updates)
 - [反向代理与公网部署](Reverse-Proxy)
 - [升级、回滚与迁移](Upgrade-and-Rollback)
 

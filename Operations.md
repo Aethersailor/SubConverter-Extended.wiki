@@ -95,7 +95,7 @@ logread -e subconverter
 
 ## 更新
 
-正式升级、固定版本和回滚步骤见[升级、回滚与迁移](Upgrade-and-Rollback)。更新当前实例前，先备份配置和统计数据，并记录版本身份。
+Docker、OpenWrt 和便携版的无人值守更新见[自动升级](Automatic-Updates)。手动升级、固定版本和回滚步骤见[升级、回滚与迁移](Upgrade-and-Rollback)。更新当前实例前，先备份配置和统计数据，并记录版本身份。
 
 ## 告警建议
 

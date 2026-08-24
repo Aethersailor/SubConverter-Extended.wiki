@@ -2,6 +2,8 @@
 
 升级前需要同时保留配置、统计数据和当前运行身份。只记录镜像标签不足以完成可靠回滚，因为 `latest` 会移动。
 
+需要无人值守升级时，先阅读[自动升级](Automatic-Updates)。自动升级不会替代独立备份和升级后的真实转换检查。
+
 ## 升级前
 
 1. 阅读目标 Release 的说明和资产列表。
@@ -12,6 +14,8 @@
 6. 保存当前启动参数、环境变量和反向代理配置。
 
 ## Docker Compose 升级
+
+使用 Watchtower 自动跟随 `latest` 的方法见[自动升级](Automatic-Updates#docker使用-watchtower)。以下命令用于手动升级：
 
 ```bash
 cd /opt/SubConverter-Extended
@@ -50,7 +54,9 @@ image: aethersailor/subconverter-extended:vX.Y.Z
 
 ## Linux 和 Windows 便携包
 
-推荐把不同版本解压到独立目录，通过固定的配置目录或 `PREF_PATH` 复用用户配置。升级流程：
+包含自动升级功能的便携包可以验证候选程序、继承常用用户数据、切换程序目录并保留一个可回滚版本。命令和持久化范围见[自动升级](Automatic-Updates#便携版持久化和恢复)。
+
+需要完全手动管理或当前包尚未包含更新器时，推荐把不同版本解压到独立目录，通过固定的配置目录或 `PREF_PATH` 复用用户配置。升级流程：
 
 1. 停止旧进程。
 2. 备份配置和统计目录。
@@ -62,7 +68,7 @@ image: aethersailor/subconverter-extended:vX.Y.Z
 
 ## OpenWrt APK
 
-升级前备份 `/etc/subconverter/`。安装与 `apk print-arch` 完全匹配的新包后，重启服务并检查：
+LuCI 内置更新页可以检查、安装和回滚完整 APK；详细步骤见[自动升级](Automatic-Updates#openwrt使用-luci)。手动升级前备份 `/etc/subconverter/`。安装与 `apk print-arch` 完全匹配的新包后，重启服务并检查：
 
 ```sh
 /etc/init.d/subconverter-extended restart

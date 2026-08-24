@@ -90,6 +90,8 @@ systemctl status subconverter-extended
 journalctl -u subconverter-extended -n 100 --no-pager
 ```
 
+便携包内的 `update.sh` 支持检查、安装、回滚和启动时自动升级。启用方法及长期运行的 systemd Timer 示例见[自动升级](Automatic-Updates#linux-便携版)。
+
 ## Windows 便携包
 
 1. 下载 `SubConverter-Extended-vX.Y.Z-windows-amd64.zip`。
@@ -124,6 +126,8 @@ $env:PREF_PATH = "D:\subconverter\pref.toml"
 ```
 
 首次运行出现 Windows 防火墙提示时，只按实际访问范围放行。只在本机使用时，不需要允许不受信任网络访问。
+
+便携包内的 `update.ps1` 和 `update.bat` 支持检查、安装、回滚和启动时自动升级。使用方法见[自动升级](Automatic-Updates#windows-便携版)。
 
 ## OpenWrt APK
 
@@ -161,6 +165,8 @@ apk add --allow-untrusted /tmp/SubConverter-Extended-vX.Y.Z-openwrt-ARCH.apk
 ```sh
 logread -e subconverter
 ```
+
+APK 已集成 LuCI。安装后可在「服务 → SubConverter-Extended」管理主程序，并在「Software update」页面检查、安装、回滚和配置自动升级。详细步骤见[自动升级](Automatic-Updates#openwrt使用-luci)。
 
 > [!NOTE]
 > OpenWrt 设备的架构、可用存储和网络拓扑各不相同。安装前确认 APK 架构与 `apk print-arch` 一致，并备份现有配置。

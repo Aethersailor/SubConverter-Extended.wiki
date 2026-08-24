@@ -141,6 +141,10 @@ environment:
 
 ## 更新
 
+需要自动跟随正式 Release 时，建议部署 [Watchtower](https://github.com/nicholas-fedor/watchtower)，并仅允许它更新 SubConverter-Extended 容器。完整配置、风险说明和验证步骤见[自动升级](Automatic-Updates#docker使用-watchtower)。
+
+手动更新：
+
 ```bash
 cd /opt/SubConverter-Extended
 docker compose pull

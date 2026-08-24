@@ -27,6 +27,7 @@ SubConverter-Extended 是基于 subconverter 深度演进的多目标订阅转�
 | 判断客户端和目标格式 | [客户端与目标格式](Compatibility) |
 | 使用 Docker 自行部署 | [Docker 部署](Docker-Deployment) |
 | 部署到 Linux、Windows 或 OpenWrt | [原生部署](Native-Deployment) |
+| 配置 Docker、OpenWrt 或便携版自动升级 | [自动升级](Automatic-Updates) |
 | 理解 `/sub` 请求 | [基本转换](Basic-Conversion) |
 | 调整 Provider 名称、间隔、请求头或下载方式 | [特色参数与扩展语法](Feature-Parameters) |
 | 使用外部模板或自定义规则 | [外部配置与模板](External-Configuration) · [规则与规则集](Rules-and-Rulesets) |
