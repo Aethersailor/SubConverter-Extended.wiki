@@ -166,7 +166,7 @@ apk add --allow-untrusted /tmp/SubConverter-Extended-vX.Y.Z-openwrt-ARCH.apk
 logread -e subconverter
 ```
 
-APK 已集成 LuCI。安装后可在「服务 → SubConverter-Extended」管理主程序，并在「Software update」页面检查、安装、回滚和配置自动升级。详细步骤见[自动升级](Automatic-Updates#openwrt使用-luci)。
+APK 已集成 LuCI。安装后可在「服务 → SubConverter-Extended」管理主程序，并在「软件更新（Software update）」页面检查、安装、回滚和配置自动升级。页面提供简体中文和英文，并自动跟随 LuCI 的界面语言。详细步骤见[自动升级](Automatic-Updates#openwrt使用-luci)。
 
 > [!NOTE]
 > OpenWrt 设备的架构、可用存储和网络拓扑各不相同。安装前确认 APK 架构与 `/etc/apk/arch` 第一行一致，并备份现有配置。
