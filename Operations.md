@@ -91,6 +91,8 @@ logread -e subconverter
 - 高峰请求延迟和 5xx；
 - 外部抓取超时。
 
+公共服务启用 `force_max` 时，还应观察有界准入、活跃转换、出站连接、压力保护、OOM、重启和 swap，并在同条件下比较成功率、吞吐及 p50/p95/p99 延迟。配置、验证和回退要求见 [`force_max` 性能模式](Force-Max-Mode)。
+
 调整 `[advanced]` 前先确定瓶颈。盲目增大 `max_server_threads`、关闭有界限制或增加缓存 TTL，可能提高内存和陈旧响应风险。
 
 ## 更新

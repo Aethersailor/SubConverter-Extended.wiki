@@ -79,7 +79,7 @@ port = 25500
 | `SUBCONVERTER_MAX_CONCURRENT_THREADS` | 覆盖基础并发线程数 |
 | `SUBCONVERTER_MAX_SERVER_THREADS` | 覆盖 HTTP 最大线程数 |
 | `SUBCONVERTER_RESOURCE_CONTROL` | 覆盖 `advanced.resource_control` |
-| `SUBCONVERTER_FORCE_MAX_CURVE_FINGERPRINT` | 覆盖 `advanced.force_max_curve_fingerprint` 可选硬件 pin |
+| `SUBCONVERTER_FORCE_MAX_CURVE_FINGERPRINT` | 覆盖已弃用的 `advanced.force_max_curve_fingerprint`；仅保留诊断兼容性 |
 | `SUBCONVERTER_REQUEST_DEADLINE_MS` | 覆盖整个 HTTP 请求的截止时间 |
 | `SUBCONVERTER_DISABLE_COALESCING` | 禁用请求合并 |
 | `SUBCONVERTER_COALESCE_RETRY_ON_5XX` | 控制合并请求首次 5xx 后的内部重试 |
@@ -116,9 +116,11 @@ port = 25500
 | :--- | :--- |
 | `compat` | 默认值。使用同步、有界的兼容路径，并保留显式配置的基础线程和等待队列限制。 |
 | `adaptive` | 使用协作式异步转换路径，并根据可观测的 CPU、内存压力和文件描述符状态管理并发。 |
-| `force_max` | 只有在硬件与 cgroup 资源可完整探测，且可选硬件 pin 匹配时，才应用硬件感知的启动预算；否则实际模式回落为 `compat`。 |
+| `force_max` | 面向公共服务的最大吞吐模式。根据完整探测到的 CPU、内存、PID 和文件描述符边界，在监听前应用确定且有界的完整启动预算；必要资源或运行组件无法验证时拒绝启动。 |
 
-未知值会导致启动失败，不会静默改用其他模式。`force_max_curve_fingerprint` 是已弃用的可选硬件 pin；留空表示不固定硬件。它不代表已验证的容量曲线，也不应作为性能保证。
+未知值会导致启动失败，不会静默改用其他模式。`force_max_curve_fingerprint` 是已弃用的诊断兼容项；是否填写或匹配均不会改变 `force_max` 容量，新部署应保持为空。
+
+公共服务部署建议在完成资源隔离、压力测试和监控后评估启用 `force_max`。个人私有部署通常不建议启用。完整用途、资源代价、配置方法、验证和回退步骤见 [`force_max` 性能模式](Force-Max-Mode)。
 
 正式 Release 配置示例中的相关值：
 
@@ -126,8 +128,8 @@ port = 25500
 | :--- | ---: | :--- |
 | `resource_control` | `compat` | 资源控制模式 |
 | `max_pending_connections` | `10240` | 普通模式的 HTTP 等待队列上限；`force_max` 应用预算时由程序重新计算 |
-| `max_concurrent_threads` | `16` | HTTP 基础工作线程数 |
-| `max_server_threads` | `128` | HTTP 动态工作线程总上限；小于基础线程数时会自动提高 |
+| `max_concurrent_threads` | `16` | 普通模式的 HTTP 基础工作线程数；`force_max` 应用预算时由程序重新计算 |
+| `max_server_threads` | `128` | 普通模式的 HTTP 动态工作线程总上限；`force_max` 应用预算时由程序重新计算 |
 
 资源容量相关配置在运行期间冻结，修改后需要重启进程。不要为了追求“更快”直接把限制设为无限或盲目提高线程数。调整前先观察内存、CPU 压力、文件描述符、队列和请求延迟。
 

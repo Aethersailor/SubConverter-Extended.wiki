@@ -8,7 +8,7 @@ SubConverter-Extended 是基于 subconverter 深度演进的多目标订阅转�
 本 Wiki 面向直接使用公共实例的用户、自行部署者和需要排查转换问题的维护人员，内容适用于当前正式 Release。Docker 默认使用与最新正式 Release 对应的 `latest`。
 
 > [!NOTE]
-> 本轮文档已按正式 Release `v1.8.6`、源代码修订 `7065ec839fe246f9e9fb670f272a8f4c9250c6df` 核对（核对日期：2026-08-24）。安装时仍应从[最新 Release](https://github.com/Aethersailor/SubConverter-Extended/releases/latest) 获取当前版本，并使用 `/version` 确认实际运行修订。
+> 本轮文档已按正式 Release `v1.9.2`、源代码修订 `483a9e76ce23ca341b27f718e4bcee1af4a8a83d` 核对（核对日期：2026-09-01）。安装时仍应从[最新 Release](https://github.com/Aethersailor/SubConverter-Extended/releases/latest) 获取当前版本，并使用 `/version` 确认实际运行修订。
 
 ## 🎯 长期愿景
 
@@ -28,6 +28,7 @@ SubConverter-Extended 是基于 subconverter 深度演进的多目标订阅转�
 | 使用 Docker 自行部署 | [Docker 部署](Docker-Deployment) |
 | 部署到 Linux、Windows 或 OpenWrt | [原生部署](Native-Deployment) |
 | 配置 Docker、OpenWrt 或便携版自动升级 | [自动升级](Automatic-Updates) |
+| 为公共服务评估最大吞吐模式 | [`force_max` 性能模式](Force-Max-Mode) |
 | 理解 `/sub` 请求 | [基本转换](Basic-Conversion) |
 | 调整 Provider 名称、间隔、请求头或下载方式 | [特色参数与扩展语法](Feature-Parameters) |
 | 使用外部模板或自定义规则 | [外部配置与模板](External-Configuration) · [规则与规则集](Rules-and-Rulesets) |

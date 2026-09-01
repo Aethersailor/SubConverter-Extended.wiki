@@ -15,6 +15,7 @@ ghcr.io/aethersailor/subconverter-extended
 - 已决定服务只供本机、局域网还是公网访问。
 - 已准备持久化配置和统计目录。
 - 公网部署已阅读[安全与隐私](Security-and-Privacy)和[反向代理与公网部署](Reverse-Proxy)。
+- 公共服务如需最大化吞吐，已阅读 [`force_max` 性能模式](Force-Max-Mode)，并准备在预发布环境完成资源隔离、压力测试和回退验证。
 
 ## 1. 创建目录
 
