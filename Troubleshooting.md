@@ -102,6 +102,18 @@
 
 Provider 由客户端更新时，修改后端 `proxy_subscription` 不会生效。
 
+## Emoji 参数未生效
+
+现象：请求带有 `emoji=true` 且返回 HTTP 200，但没有添加 Emoji；或升级后原有 Emoji 不再被清理。
+
+1. 访问 `/version` 确认实际版本。从 `v1.11.1` 起，后端 [Emoji 总开关](Configuration#emoji-总开关)缺省关闭。
+2. 给同一请求增加 `explain=true`。若 Emoji 参数的 `status` 为 `ignored`、`effective_value` 为 `false`，且 `note` 指出后端 `emojis.enabled` 已关闭，说明参数已识别，但被部署配置禁用；HTTP 200 不表示参数已生效。
+3. 自部署者检查实际加载的主配置及挂载路径，需要处理时设置 `emojis.enabled=true` 并重启服务或重新创建容器。公共实例使用者无法通过请求参数或外部配置绕过部署者关闭的总开关。
+4. 总开关开启后，Clash/ClashR HTTP Provider 仍需明确传入 `emoji=true`。重新生成并应用主配置，再刷新 Provider；只刷新旧 Provider 不会更新名称覆写规则。
+5. 自定义 Provider Emoji 规则仍未生效时，检查 `PROVIDER_EMOJI_UNSUPPORTED` 告警及[正则兼容限制](Feature-Parameters#provider-如何处理名称)。
+
+关闭总开关只停止内置 Emoji 添加和清理。若名称仍变化，检查 rename、此前为添加 Emoji 编写的 `rename_node` 规则以及客户端已有的名称覆写。`emoji=false` 在总开关开启的服务端解析模式中仍会清理旧 Emoji，不能用它表示完全停止处理。
+
 ## 后端无法下载订阅
 
 仅适用于服务端解析路径。检查：

@@ -130,6 +130,41 @@ X-Client-Class: home
 
 该功能可能把认证信息写入最终客户端配置。只在明确了解订阅服务要求和配置传播范围时使用，不要把生成结果公开分享。
 
+## Emoji 与 Provider 名称处理
+
+使用前，部署者需要在实际加载的主配置中开启 [`emojis.enabled`](Configuration#emoji-总开关)。从 `v1.11.1` 起，该总开关缺省关闭；关闭时，请求参数和外部配置均不能启用内置 Emoji 添加或清理。
+
+### Provider 与服务端解析的区别
+
+以下行为仅适用于总开关已经开启的情况：
+
+| 请求参数 | Clash/ClashR 的 HTTP Provider | 服务端解析节点，包括 `list=true` 和混合输入中的直接节点 |
+| :--- | :--- | :--- |
+| `emoji=true` | 生成旧 Emoji 清理、rename、首条匹配 Emoji 添加规则 | 清理旧 Emoji，执行 rename，再添加首条匹配的 Emoji |
+| `emoji=false` | 不生成内置 Emoji 清理、添加规则；rename 保留 | 清理旧 Emoji，不添加新 Emoji；rename 保留 |
+| 省略 `emoji` 或使用空值 `emoji=` | 不生成内置 Emoji 清理、添加规则；rename 保留 | 按独立请求参数、外部配置和 `pref` 的原有优先级处理 |
+| 仅设置 `add_emoji`、`remove_emoji` | 不能单独启用 Provider Emoji | 分别控制添加和清理；受总开关约束 |
+
+服务端解析时，显式的 `emoji` 参数会覆盖独立开关：`emoji=true` 表示去旧并添加，`emoji=false` 表示去旧、不添加。因此，`emoji=false` 不能代替关闭后端总开关。
+
+### Provider 如何处理名称
+
+后端将现有 Emoji 规则转换为 Mihomo 的 `override.proxy-name`，由 Mihomo 在拉取节点后执行，无需修改 Mihomo，也无需把规则手工复制为 `rename_node`。规则内容优先使用外部配置中的非空 Emoji 规则数组，否则使用 `pref`；两者不合并。
+
+处理顺序是「清理旧 Emoji → 执行 rename → 添加首条匹配的 Emoji」。清理范围沿用原有实现，不限于国旗，不清理名称中间的 Emoji。添加规则按配置顺序选择首条匹配项。
+
+默认 Emoji 规则可以继续使用。自定义规则受 PCRE2 与 regexp2 的兼容边界限制，部分高级写法（例如脚本、依赖节点类型或端口的条件、数字反向引用）不能转换。日志出现 `PROVIDER_EMOJI_UNSUPPORTED` 时，会跳过该 Provider 的整套 Emoji 添加；已经启用的旧 Emoji 清理和正常 rename 仍会执行。
+
+### 启用和更新步骤
+
+1. 部署者在主配置中设置 `emojis.enabled=true`，重启服务或重新创建容器。
+2. 使用者在转换请求中设置 `emoji=true`，保留正常 rename 规则。此前为模拟 Emoji 添加而手工编写的 `rename_node` 规则应按需移除，避免重复处理。
+3. 重新生成并应用主配置，再刷新 Provider。
+
+总开关改变的是后续生成结果。仅刷新旧主配置中的 Provider，不会取得新规则，也不会删除旧的 `override.proxy-name` 规则。关闭总开关后同样需要重新生成并应用主配置。
+
+rename 独立于内置 Emoji 处理，包含 Emoji 替换的 rename 规则在总开关关闭后仍会执行。若请求成功但名称未按预期变化，见 [Emoji 参数未生效](Troubleshooting#emoji-参数未生效)。
+
 ## 请求诊断：`explain=true`
 
 ```text

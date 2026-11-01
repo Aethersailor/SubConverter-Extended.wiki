@@ -22,7 +22,7 @@
 3. 配置文件；
 4. 程序兼容默认值。
 
-只有部分配置项支持环境变量覆盖；请求参数不能绕过部署安全策略。具体例外见对应功能页面。
+只有部分配置项支持环境变量覆盖；请求参数不能绕过部署安全策略或已关闭的功能总开关。例如，Emoji 请求参数受下方 [Emoji 总开关](#emoji-总开关)约束。
 
 ## 主要配置段
 
@@ -37,13 +37,52 @@
 | `[singbox]` | Sing-box 目标行为 |
 | `[security]` | `lan`、`public`、`strict` 和公开上传 |
 | `[statistics]` | 统计持久化、地理来源和 Dashboard 认证 |
-| `[emojis]` | Emoji 添加、删除和规则导入 |
+| `[emojis]` | Emoji 总开关、添加、清理和规则导入 |
 | `[ruleset]` / `[[rulesets]]` | 规则生成和规则集列表 |
 | `[[custom_groups]]` | 自定义策略组 |
 | `[template]` | 模板路径和全局变量 |
 | `[[aliases]]` | URL 别名 |
 | `[server]` | 监听地址、端口和静态文件根目录 |
 | `[advanced]` | 日志、并发、资源限制、缓存、TLS 和请求合并 |
+
+## Emoji 总开关
+
+从 `v1.11.1` 起，主配置中的 `emojis.enabled` 控制后端是否执行内置 Emoji 添加和清理。它是部署级配置，不是 `/sub` 请求参数，也不能由 `config=` 指定的外部配置启用。
+
+| 字段 | 类型 | 缺省值 | 作用 |
+| :--- | :--- | :---: | :--- |
+| `enabled` | 布尔 | `false` | 允许内置 Emoji 添加和清理；关闭时下方两个开关及请求、外部配置中的开关均不能启用处理 |
+| `add_emoji` | 布尔 | `false` | 总开关开启后，服务端解析节点时是否默认添加 Emoji |
+| `remove_old_emoji` | 布尔 | `false` | 总开关开启后，服务端解析节点时是否默认清理旧 Emoji |
+
+TOML：
+
+```toml
+[emojis]
+enabled = false
+```
+
+INI：
+
+```ini
+[emojis]
+enabled=false
+```
+
+YAML：
+
+```yaml
+emojis:
+  enabled: false
+```
+
+将实际使用的主配置中的 `enabled` 设为 `true`，才能恢复原有 Emoji 处理。保留已有的规则和添加、清理配置；开启总开关本身不会为 Provider 自动添加 Emoji，仍需在请求中明确传入 `emoji=true`。
+
+关闭或缺少 `enabled` 字段时，Provider、服务端解析、`list=true` 和混合输入中的直接节点均停止内置 Emoji 处理。请求中的 `emoji`、`add_emoji`、`remove_emoji` 会被忽略，外部配置和 `pref` 中的添加、清理开关也不能重新启用处理。旧配置无需补字段即可正常加载，但缺省关闭会改变原有 Emoji 处理结果。
+
+正常 rename 规则继续执行；若 rename 本身包含 Emoji 替换，仍会按规则修改名称。规则来源、Provider 参数语义和客户端更新方法见 [Emoji 与 Provider 名称处理](Feature-Parameters#emoji-与-provider-名称处理)。
+
+修改配置后，重启服务或重新创建容器，并用[请求诊断](Diagnostics)确认生效状态。配置被重新加载时，删除 `enabled` 字段会恢复关闭。升级注意事项见[升级、回滚与迁移](Upgrade-and-Rollback#v1111emoji-默认关闭)。
 
 ## 最小自部署配置
 

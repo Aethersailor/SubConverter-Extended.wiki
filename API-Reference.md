@@ -54,13 +54,15 @@ v2rayng, shadowrocket, trojan, vless, hysteria2, mixed
 | `include` | 正则表达式 | 仅保留匹配节点，或转换为目标能表示的远程筛选 |
 | `exclude` | 正则表达式 | 排除匹配节点，或转换为目标能表示的远程筛选 |
 | `rename` | 重命名规则 | 按规则修改节点名称 |
-| `emoji` | 布尔 | 覆盖 Emoji 总开关 |
-| `add_emoji` | 布尔 | 添加 Emoji |
-| `remove_emoji` | 布尔 | 移除已有 Emoji |
+| `emoji` | 布尔 | 请求级 Emoji 处理开关；Provider 与服务端解析的 `false` 语义不同 |
+| `add_emoji` | 布尔 | 控制服务端解析节点的 Emoji 添加；不能单独启用 Provider Emoji |
+| `remove_emoji` | 布尔 | 控制服务端解析节点的旧 Emoji 清理；不能单独启用 Provider Emoji |
 | `append_type` | 布尔 | 在节点名称后追加类型 |
 | `sort` | 布尔 | 启用排序 |
 | `sort_script` | 布尔 | 使用部署者配置的排序脚本 |
 | `fdn` | 布尔 | 过滤已弃用节点 |
+
+从 `v1.11.1` 起，三个 Emoji 参数均受主配置中的 [`emojis.enabled`](Configuration#emoji-总开关) 约束。总开关关闭或缺省时，这些参数不能启用内置添加或清理；总开关开启后，按[各模式的参数语义](Feature-Parameters#emoji-与-provider-名称处理)处理。
 
 ## 节点选项
 

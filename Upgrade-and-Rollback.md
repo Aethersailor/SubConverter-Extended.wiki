@@ -13,6 +13,14 @@
 5. Docker 部署记录当前镜像 ID 和摘要。
 6. 保存当前启动参数、环境变量和反向代理配置。
 
+## v1.11.1：Emoji 默认关闭
+
+从 `v1.11.1` 起，主配置新增 `emojis.enabled`，缺少该字段时按 `false` 处理。旧配置仍可正常加载，但保留配置文件不等于保留原有 Emoji 处理结果：旧配置即使包含添加、清理开关或请求带有 `emoji=true`，也不能单独启用内置处理。
+
+需要继续使用原有 Emoji 功能时，在实际加载的主配置中显式设置 `emojis.enabled=true`，保留已有规则和请求参数，并在重启服务或重新创建容器后验证节点名称。不需要内置添加或清理时，可保留字段缺省或显式设置 `false`。三种配置格式见 [Emoji 总开关](Configuration#emoji-总开关)。
+
+Provider 用户还应重新生成并应用主配置，再刷新 Provider；仅刷新 Provider 不会更新主配置中的名称覆写规则。参数区别和完整操作见 [Emoji 与 Provider 名称处理](Feature-Parameters#emoji-与-provider-名称处理)。
+
 ## Docker Compose 升级
 
 使用 Watchtower 自动跟随 `latest` 的方法见[自动升级](Automatic-Updates#docker使用-watchtower)。以下命令用于手动升级：
@@ -95,6 +103,7 @@ logread -e subconverter
 - 安全档位和环境变量来源符合预期；
 - 外部配置和规则能够加载；
 - 主要目标格式转换成功；
+- Emoji 总开关和生成后的节点名称符合预期，相关策略组仍能正确匹配；
 - 客户端能够更新远程资源；
 - 进程没有持续重启或 OOM；
 - Dashboard 和统计数据在启用时正常。

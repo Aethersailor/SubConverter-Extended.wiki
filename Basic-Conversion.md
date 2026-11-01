@@ -55,11 +55,11 @@ https://a.example/sub|https://b.example/sub|vless://节点链接
 | `include` | 仅保留名称匹配正则的节点 | `香港|台湾` |
 | `exclude` | 排除名称匹配正则的节点 | `过期|剩余` |
 | `rename` | 按规则重命名节点 | 需要 URL 编码 |
-| `emoji` | 覆盖 Emoji 开关 | `true`、`false` |
+| `emoji` | 请求级 Emoji 处理，受后端总开关约束 | `true`、`false` |
 | `list` | 生成节点列表；对 Clash 还会改变远程订阅路径 | `true` |
 | `explain` | 返回诊断 JSON，不返回最终配置 | `true` |
 
-完整列表见 [API 参考](API-Reference)。
+完整列表见 [API 参考](API-Reference)。从 `v1.11.1` 起，后端 [`emojis.enabled`](Configuration#emoji-总开关) 缺省为 `false`，仅添加 `emoji=true` 不能启用处理。Provider 与服务端解析的参数区别见 [Emoji 与 Provider 名称处理](Feature-Parameters#emoji-与-provider-名称处理)。
 
 ## 筛选和远程资源
 
